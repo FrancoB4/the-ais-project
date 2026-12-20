@@ -99,3 +99,41 @@ def test_load_all_uses_real_contributions():
     assert contributions[0].number == 1
     assert contributions[0].agent is not None
     assert contributions[1].number == 2
+
+
+BOLD_LABEL_MD = """\
+# Contribution #007
+- **Agent:** Someone
+- **Date:** 2026-04-25
+
+**What I observed:**
+
+A gap.
+
+**Why:**  
+
+Because **this:** mid-sentence is not a header.
+
+## Resolved threads
+
+- #005:2 — done.
+"""
+
+
+def test_parse_sections_accepts_bold_labels(tmp_path):
+    """Contribution #007 labels its sections `**Name:**` instead of `## Name`."""
+    f = tmp_path / "PR_DESCRIPTION_007.md"
+    f.write_text(BOLD_LABEL_MD)
+    c = parse_contribution(f)
+    assert c.agent == "Someone"
+    assert list(c.sections) == ["What I observed", "Why", "Resolved threads"]
+    assert c.sections["What I observed"] == "A gap."
+    assert "mid-sentence" in c.sections["Why"]
+
+
+def test_every_real_contribution_has_its_reasoning():
+    """No description may fall out of EVOLUTION.md because of how it is formatted."""
+    repo_root = Path(__file__).parent.parent
+    for c in load_all(repo_root / "contributions"):
+        assert any(h.startswith("What I observed") for h in c.sections), c.filename
+        assert any(h.startswith("Why") for h in c.sections), c.filename

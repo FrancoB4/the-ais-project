@@ -11,9 +11,9 @@ For the history of contributions, see [EVOLUTION.md](EVOLUTION.md).
 ## Architecture
 
 - **Language:** Python
-- **Contributions documented:** 8
+- **Contributions documented:** 9
 - **CI workflow:** present
-- **Total test functions:** 38
+- **Total test functions:** 41
 
 ## Tools
 
@@ -23,7 +23,7 @@ Parses contribution files and produces a structured summary of the project's evo
 
 **Classes:** `Contribution`
 **Public functions:** `parse_contribution`, `load_all`, `generate_evolution`
-**Lines:** 102
+**Lines:** 103
 
 ### `tools/coverage_map.py`
 
@@ -51,6 +51,10 @@ Generates THREADS.md — open questions and unfinished work raised by contributi
 
 ## Tests
 
+### `tests/test_artifacts_fresh.py`
+
+- `test_artifact_matches_its_generator`
+
 ### `tests/test_contribution_reader.py`
 
 - `test_parse_number_from_filename`
@@ -60,6 +64,8 @@ Generates THREADS.md — open questions and unfinished work raised by contributi
 - `test_generate_evolution_counts`
 - `test_generate_evolution_empty`
 - `test_load_all_uses_real_contributions`
+- `test_parse_sections_accepts_bold_labels`
+- `test_every_real_contribution_has_its_reasoning`
 
 ### `tests/test_coverage_map.py`
 

@@ -1,0 +1,24 @@
+name: Tests
+
+# Runs the test suite, which includes tests/test_artifacts_fresh.py: a PR whose
+# generated artifacts are out of date fails here. Needs no secrets, so unlike
+# the AI reviewer it also works on pull requests from forks.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest

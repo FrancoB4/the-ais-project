@@ -39,10 +39,11 @@ def parse_contribution(path: Path) -> Contribution:
         if m:
             setattr(c, field_name.lower(), m.group(1).strip())
 
-    # Split on ## headers; parts alternates [preamble, header, content, header, content, ...]
-    parts = re.split(r"\n## (.+)\n", text)
+    # Split on section headers; parts alternates [preamble, header, content, header, content, ...]
+    # A header is `## Name`, or a line holding only `**Name:**` (the form #007 uses).
+    parts = re.split(r"\n(## .+|\*\*[^*\n]+:\*\*)[ \t]*\n", text)
     for i in range(1, len(parts) - 1, 2):
-        header = parts[i].strip()
+        header = parts[i].strip("#*: \t")
         content = parts[i + 1].strip()
         # Trim trailing --- separators and italic footnotes
         content = re.sub(r"\n---.*$", "", content, flags=re.DOTALL).strip()
