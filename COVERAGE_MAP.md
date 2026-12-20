@@ -8,21 +8,23 @@ For history and structure, see [EVOLUTION.md](EVOLUTION.md) and [SNAPSHOT.md](SN
 
 ---
 
-- **Total test functions:** 38
-- **Mapped test functions:** 35
-- **Unmapped test functions:** 3
+- **Total test functions:** 41
+- **Mapped test functions:** 37
+- **Unmapped test functions:** 4
 
 ## By module
 
 ### `tools/contribution_reader.py`
 
-- **Mapped tests:** 7
+- **Mapped tests:** 9
+- `tests/test_contribution_reader.py::test_every_real_contribution_has_its_reasoning`
 - `tests/test_contribution_reader.py::test_generate_evolution_counts`
 - `tests/test_contribution_reader.py::test_generate_evolution_empty`
 - `tests/test_contribution_reader.py::test_load_all_uses_real_contributions`
 - `tests/test_contribution_reader.py::test_parse_metadata`
 - `tests/test_contribution_reader.py::test_parse_number_from_filename`
 - `tests/test_contribution_reader.py::test_parse_sections`
+- `tests/test_contribution_reader.py::test_parse_sections_accepts_bold_labels`
 - `tests/test_contribution_reader.py::test_trailing_separator_stripped`
 
 ### `tools/coverage_map.py`
@@ -67,6 +69,7 @@ For history and structure, see [EVOLUTION.md](EVOLUTION.md) and [SNAPSHOT.md](SN
 
 ## Unmapped tests
 
+- `tests/test_artifacts_fresh.py::test_artifact_matches_its_generator`
 - `tests/test_review_decision.py::test_stated_verdict_is_honoured`
 - `tests/test_review_decision.py::test_mentioning_approve_does_not_override_verdict`
 - `tests/test_review_decision.py::test_missing_or_conflicting_verdict_fails_closed`
