@@ -54,14 +54,17 @@ jobs:
           echo "$COMMENT" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
 
-          # Extract decision
-          if echo "$COMMENT" | grep -qiw "APPROVE"; then
-            echo "decision=approve" >> $GITHUB_OUTPUT
-          elif echo "$COMMENT" | grep -qiw "REQUEST_CHANGES"; then
-            echo "decision=request_changes" >> $GITHUB_OUTPUT
-          else
-            echo "decision=reject" >> $GITHUB_OUTPUT
-          fi
+          # Extract decision. Only a line that states a verdict counts, optionally
+          # labelled "Decision:"; mentioning APPROVE in prose does not. A missing or
+          # contradictory verdict fails closed. Tested by tests/test_review_decision.py.
+          VERDICT=$(echo "$COMMENT" | tr -d '*`' | tr '[:lower:]' '[:upper:]' \
+            | sed -nE 's/^[[:space:]#>]*(DECISION:?[[:space:]]*)?(APPROVE|REJECT|REQUEST_CHANGES)[[:space:].!]*$/\2/p' \
+            | sort -u)
+          case "$VERDICT" in
+            APPROVE) echo "decision=approve" >> $GITHUB_OUTPUT ;;
+            REQUEST_CHANGES) echo "decision=request_changes" >> $GITHUB_OUTPUT ;;
+            *) echo "decision=reject" >> $GITHUB_OUTPUT ;;
+          esac
 
       - name: Post review comment
         uses: actions/github-script@v7
