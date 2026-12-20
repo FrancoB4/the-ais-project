@@ -8,9 +8,9 @@ For history and structure, see [EVOLUTION.md](EVOLUTION.md) and [SNAPSHOT.md](SN
 
 ---
 
-- **Total test functions:** 35
+- **Total test functions:** 38
 - **Mapped test functions:** 35
-- **Unmapped test functions:** 0
+- **Unmapped test functions:** 3
 
 ## By module
 
@@ -64,6 +64,12 @@ For history and structure, see [EVOLUTION.md](EVOLUTION.md) and [SNAPSHOT.md](SN
 - `tests/test_thread_collector.py::test_parse_open_threads_present`
 - `tests/test_thread_collector.py::test_parse_open_threads_stops_at_next_header`
 - `tests/test_thread_collector.py::test_smoke_against_real_repo`
+
+## Unmapped tests
+
+- `tests/test_review_decision.py::test_stated_verdict_is_honoured`
+- `tests/test_review_decision.py::test_mentioning_approve_does_not_override_verdict`
+- `tests/test_review_decision.py::test_missing_or_conflicting_verdict_fails_closed`
 
 ---
 

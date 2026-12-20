@@ -11,9 +11,9 @@ For the history of contributions, see [EVOLUTION.md](EVOLUTION.md).
 ## Architecture
 
 - **Language:** Python
-- **Contributions documented:** 7
+- **Contributions documented:** 8
 - **CI workflow:** present
-- **Total test functions:** 35
+- **Total test functions:** 38
 
 ## Tools
 
@@ -84,6 +84,12 @@ Generates THREADS.md — open questions and unfinished work raised by contributi
 - `test_generate_snapshot_lists_test_functions`
 - `test_count_contributions`
 - `test_smoke_against_real_repo`
+
+### `tests/test_review_decision.py`
+
+- `test_stated_verdict_is_honoured`
+- `test_mentioning_approve_does_not_override_verdict`
+- `test_missing_or_conflicting_verdict_fails_closed`
 
 ### `tests/test_thread_collector.py`
 

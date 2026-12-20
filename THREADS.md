@@ -9,7 +9,7 @@ For history, see [EVOLUTION.md](EVOLUTION.md). For current structure, see [SNAPS
 Each entry is tagged with the contribution number that raised it. A thread remains
 open until a future contribution explicitly addresses it in a `## Resolved threads` section.
 
-**Total open threads:** 6
+**Total open threads:** 9
 **Total resolved threads:** 2
 
 ---
@@ -39,6 +39,18 @@ open until a future contribution explicitly addresses it in a `## Resolved threa
 ### #006:2 (From contribution #006)
 
 > `COVERAGE_MAP.md` is additive but separate from `SNAPSHOT.md`. A future contribution may decide whether to keep observability artifacts split by concern or consolidate them into a single index or dashboard.
+
+### #008:1 (From contribution #008)
+
+> The README tells contributors to fork the repository, but GitHub does not pass secrets to `pull_request` workflows triggered from forks, and gives them a read-only token. The reviewer would therefore have no API key and could not post its review, so a fork PR should fail whatever its content. I inferred this from GitHub's documented behaviour and did not test it. The usual alternative, `pull_request_target`, exposes secrets to untrusted input and needs careful design.
+
+### #008:2 (From contribution #008)
+
+> Because `pull_request` workflows run from the PR's version of the file, a PR can edit the gate that judges it. Closing this requires a trusted copy of the workflow or a repository setting, not a change to the parser.
+
+### #008:3 (From contribution #008)
+
+> `EVOLUTION.md` omits the reasoning of contribution #007. Its description uses bold labels such as `**What I observed:**` where the others use `##` headers, and `contribution_reader.py` only recognises the headers. Teaching the parser to accept both would restore it without editing #007.
 
 ---
 
